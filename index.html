@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tejas Vane | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Tejas Vane - Electronics & Telecommunication Engineering student specializing in electronic systems, embedded platforms, and intelligent devices.">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --secondary: #8b5cf6;
+      --accent: #ec4899;
+      --bg-dark: #0a0e27;
+      --bg-card: rgba(15, 23, 42, 0.8);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: rgba(99, 102, 241, 0.2);
+      --glow: rgba(99, 102, 241, 0.5);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-dark);
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(236, 72, 153, 0.15) 0px, transparent 50%),
+        radial-gradient(at 0% 100%, rgba(99, 102, 241, 0.15) 0px, transparent 50%);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated Background Particles */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: rgba(99, 102, 241, 0.6);
+      border-radius: 50%;
+      animation: float-particle 20s infinite ease-in-out;
+      box-shadow: 0 0 10px rgba(99, 102, 241, 0.8);
+    }
+
+    .particle:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; animation-duration: 15s; }
+    .particle:nth-child(2) { left: 20%; top: 80%; animation-delay: 2s; animation-duration: 18s; }
+    .particle:nth-child(3) { left: 30%; top: 40%; animation-delay: 4s; animation-duration: 12s; }
+    .particle:nth-child(4) { left: 40%; top: 60%; animation-delay: 1s; animation-duration: 20s; }
+    .particle:nth-child(5) { left: 50%; top: 10%; animation-delay: 3s; animation-duration: 16s; }
+    .particle:nth-child(6) { left: 60%; top: 90%; animation-delay: 5s; animation-duration: 14s; }
+    .particle:nth-child(7) { left: 70%; top: 30%; animation-delay: 2s; animation-duration: 19s; }
+    .particle:nth-child(8) { left: 80%; top: 70%; animation-delay: 4s; animation-duration: 17s; }
+    .particle:nth-child(9) { left: 90%; top: 50%; animation-delay: 1s; animation-duration: 13s; }
+    .particle:nth-child(10) { left: 15%; top: 50%; animation-delay: 3s; animation-duration: 21s; }
+
+    @keyframes float-particle {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+      25% { transform: translate(50px, -50px) scale(1.5); opacity: 0.8; }
+      50% { transform: translate(-30px, 40px) scale(0.8); opacity: 0.5; }
+      75% { transform: translate(40px, 30px) scale(1.2); opacity: 0.7; }
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1.5rem 2rem;
+      background: rgba(10, 14, 39, 0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: white;
+      box-shadow: 0 0 20px var(--glow);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 0.6rem 1.5rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(99, 102, 241, 0.6);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 4rem 0;
+      margin-bottom: 6rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.5rem 1.5rem;
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, var(--text-primary) 0%, var(--primary) 50%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero h1 span {
+      display: block;
+      background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .btn {
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 30px rgba(99, 102, 241, 0.6);
+    }
+
+    .btn-secondary {
+      background: rgba(99, 102, 241, 0.1);
+      border-color: var(--border);
+      color: var(--text-primary);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(99, 102, 241, 0.2);
+      border-color: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      margin-top: 3rem;
+      padding-top: 3rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item {
+      text-align: center;
+    }
+
+    .meta-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+
+    .meta-value {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: var(--primary);
+      box-shadow: 0 20px 60px rgba(99, 102, 241, 0.3);
+    }
+
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 6rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-label {
+      display: inline-block;
+      padding: 0.5rem 1.5rem;
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--text-primary), var(--primary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    }
+
+    .card-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .card-tag {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.75rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .card-body {
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+    }
+
+    .chip-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .chip {
+      padding: 0.4rem 1rem;
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      transition: all 0.3s ease;
+    }
+
+    .chip:hover {
+      background: rgba(99, 102, 241, 0.2);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .chip-soft {
+      opacity: 0.6;
+    }
+
+    .card-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-meta {
+      padding: 0.3rem 0.8rem;
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .card-footer-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .card-link:hover {
+      color: var(--accent);
+      transform: translateX(3px);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem 0;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .container {
+        padding: 6rem 1rem 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <div class="logo">
+        <div class="logo-icon">T</div>
+        <div>Tejas Vane</div>
+      </div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Education</a>
+        <a href="#contact">Contact</a>
+        <a href="https://www.linkedin.com/in/tejas-vane-067544347" target="_blank" class="nav-cta">Technical Journey ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container">
+    <!-- Hero Section -->
+    <section class="hero fade-in">
+      <div class="hero-badge">Electronic Systems · Smart Devices · Wireless Technologies · Automation</div>
+      <h1>
+        Designing reliable<br>
+        <span>Electronic Systems</span><br>
+        and intelligent hardware solutions.
+      </h1>
+      <p>
+        Diploma student in Electronics and Telecommunication Engineering, focused on electronic 
+        systems design, embedded platforms, and intelligent devices. Skilled across core electronics, 
+        microcontrollers, signal conditioning, and wireless systems—aimed at building robust, 
+        real-world hardware and automation solutions.
+      </p>
+      
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="https://raw.githubusercontent.com/tejasvane/CV/main/CV.pdf" target="_blank" class="btn btn-secondary" download>Download CV</a>
+        <a href="https://github.com/tejasvane" target="_blank" class="btn btn-secondary">GitHub</a>
+        <a href="https://www.linkedin.com/in/tejas-vane-067544347/" target="_blank" class="btn btn-secondary">LinkedIn</a>
+        <a href="https://www.youtube.com/@TejasVane0001" target="_blank" class="btn btn-secondary">YouTube</a>
+      </div>
+
+      <div class="hero-meta">
+        <div class="meta-item">
+          <div class="meta-label">Location</div>
+          <div class="meta-value">Ahilyanagar, India</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Contact</div>
+          <div class="meta-value">+91 9730194106 · tejasvane@gmail.com</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Education</div>
+          <div class="meta-value">Diploma in Electronics & Telecommunication Engineering (2024–2027)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section fade-in">
+      <div class="section-header">
+        <div class="section-label">About</div>
+        <h2 class="section-title">Who I am</h2>
+        <p class="section-subtitle">
+          Electronics & Telecommunication diploma student with a strong interest in system-level electronics and modern hardware platforms.
+        </p>
+      </div>
+      <div class="card">
+        <p class="card-body" style="margin-bottom: 1rem;">
+          I am a Diploma student in Electronics and Telecommunication Engineering with a strong inclination
+          toward electronic systems design and hardware–software integration. My interests range from foundational 
+          circuit concepts to modern cyber-physical and connected systems.
+        </p>
+        <p class="card-body">
+          I enjoy working on system architecture, circuit implementation, 
+          signal interfacing, and controller-based platforms, while continuously 
+          exploring smart automation, wireless systems, and secure device communication.
+        </p>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section fade-in">
+      <div class="section-header">
+        <div class="section-label">Skills</div>
+        <h2 class="section-title">Technical skills & engineering tools</h2>
+        <p class="section-subtitle">
+          Hands-on laboratory experience combined with modern electronic systems,
+          intelligent devices, and supporting software tools.
+        </p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-tag">Core</div>
+          <h3 class="card-title">Instrumentation & Measurement</h3>
+          <p class="card-body">
+            Measurement, testing, and validation of electronic systems using standard laboratory instruments.
+          </p>
+          <div class="chip-cloud">
+            <span class="chip">Oscilloscope</span>
+            <span class="chip">Function Generator</span>
+            <span class="chip">Multimeter</span>
+            <span class="chip">Power Analysis</span>
+            <span class="chip">Debugging</span>
+            <span class="chip chip-soft">Soldering</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">Hardware</div>
+          <h3 class="card-title">Electronic Systems Implementation</h3>
+          <p class="card-body">
+            Implementation of electronic subsystems involving signal conditioning, logic control, power regulation, and system integration.
+          </p>
+          <div class="chip-cloud">
+            <span class="chip">Signal Conditioning</span>
+            <span class="chip">Logic Systems</span>
+            <span class="chip">Switching Circuits</span>
+            <span class="chip">Power Regulation</span>
+            <span class="chip chip-soft">PCB Prototyping</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">Core Systems</div>
+          <h3 class="card-title">Intelligent Embedded & Connected Systems</h3>
+          <p class="card-body">
+            Design and development of intelligent embedded platforms involving advanced microcontrollers, real-time operation concepts, sensor fusion, and wireless connectivity.
+          </p>
+          <div class="chip-cloud">
+            <span class="chip">ARM-based Microcontrollers</span>
+            <span class="chip">ESP32</span>
+            <span class="chip chip-soft">RP2040</span>
+            <span class="chip chip-soft">STM32 (Introductory)</span>
+            <span class="chip chip-soft">Real-Time Concepts</span>
+            <span class="chip chip-soft">Sensor Fusion</span>
+            <span class="chip chip-soft">Wireless Protocols</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">Supporting</div>
+          <h3 class="card-title">Programming & Development</h3>
+          <p class="card-body">
+            Programming and development tools used for firmware development, automation logic, and project implementation.
+          </p>
+          <div class="chip-cloud">
+            <span class="chip">C</span>
+            <span class="chip">Python (Basic)</span>
+            <span class="chip chip-soft">Arduino IDE</span>
+            <span class="chip chip-soft">VS Code</span>
+            <span class="chip chip-soft">GitHub</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">Engineering Tools</div>
+          <h3 class="card-title">Design, Simulation & EDA</h3>
+          <p class="card-body">
+            Simulation and design tools for modeling, validating, and implementing electronic systems.
+          </p>
+          <div class="chip-cloud">
+            <span class="chip">LTSpice</span>
+            <span class="chip">KiCad</span>
+            <span class="chip chip-soft">EasyEDA</span>
+            <span class="chip chip-soft">TinkerCAD</span>
+            <span class="chip chip-soft">Falstad</span>
+            <span class="chip chip-soft">AutoCAD</span>
+            <span class="chip chip-soft">Fusion 360</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">Communication</div>
+          <h3 class="card-title">Media & Documentation</h3>
+          <p class="card-body">
+            Tools used for documentation, presentation, and technical content creation.
+          </p>
+          <div class="chip-cloud">
+            <span class="chip">MS Office</span>
+            <span class="chip">Canva</span>
+            <span class="chip chip-soft">Snapseed</span>
+            <span class="chip chip-soft">Adobe Photoshop</span>
+            <span class="chip chip-soft">Lightroom</span>
+            <span class="chip chip-soft">VN Editor</span>
+            <span class="chip chip-soft">YouTube Studio</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section fade-in">
+      <div class="section-header">
+        <div class="section-label">Projects</div>
+        <h2 class="section-title">Work & implementations</h2>
+        <p class="section-subtitle">
+          Electronics, intelligent systems, and smart automation projects focused on real-world applications.
+        </p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <div class="card-tag">Core Electronics · Analog Systems</div>
+          <h3 class="card-title">IR Proximity Sensor System</h3>
+          <p class="card-body">
+            Designed an object detection system using IR sensors with signal conditioning through an operational amplifier and alert generation using timing circuits.
+          </p>
+          <div class="card-meta-row">
+            <span class="card-meta">Domain: Sensor Systems · Signal Conditioning</span>
+          </div>
+          <div class="card-meta-row">
+            <span class="card-meta">Tech: IR Sensors · Op-Amps · Analog Circuits</span>
+          </div>
+          <div class="card-meta-row">
+            <span class="card-meta">Focus: Reliable detection · Signal amplification</span>
+          </div>
+          <div class="card-footer-links">
+            <span>IR Sensing</span>
+            <a class="card-link" href="https://drive.google.com/drive/folders/1QwevtypkhIwhet1-vpf_R9BavFDF9TAx" target="_blank" rel="noreferrer">
+              G-Drive <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">Core Electronics · Digital Logic</div>
+          <h3 class="card-title">Password Protected Digital Circuit</h3>
+          <p class="card-body">
+            Implemented a password-based access control system using sequential digital logic. The circuit validates correct input sequences and controls relay-based loads, demonstrating hardware-level security and logic control.
+          </p>
+          <div class="card-meta-row">
+            <span class="card-meta">Role: Circuit Designer</span>
+          </div>
+          <div class="card-meta-row">
+            <span class="card-meta">Domain: Logic Control · Hardware Security</span>
+          </div>
+          <div class="card-meta-row">
+            <span class="card-meta">Tech: Digital ICs · Sequential Logic · Relays</span>
+            <span class="card-meta">Focus: Access control · Secure switching</span>
+          </div>
+          <div class="card-footer-links">
+            <span>Logic Security</span>
+            <a class="card-link" href="https://drive.google.com/drive/folders/1kp5nbEAY6PB443vxHBn_AJsqtdXX_7Wv" target="_blank" rel="noreferrer">
+              G-Drive <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">Wireless Systems · RF Interference Analysis</div>
+          <h3 class="card-title">Bluetooth & Wi-Fi Jammer</h3>
+          <p class="card-body">
+            Developed an experimental setup to study the impact of intentional radio frequency interference on Bluetooth and Wi-Fi communication. The project focuses on understanding signal disruption behavior, interference patterns, and limitations of wireless links in controlled environments.
+          </p>
+          <div class="card-meta-row">
+            <span class="card-meta">Role: System Designer</span>
+            <span class="card-meta">Domain: Wireless Communication · RF Systems</span>
+          </div>
+          <div class="card-meta-row">
+            <span class="card-meta">Tech: RF Modules · Signal Sources · Antennas</span>
+            <span class="card-meta">Focus: Interference analysis · Wireless robustness</span>
+          </div>
+          <div class="card-footer-links">
+            <span>RF Interference</span>
+            <div>
+              <a class="card-link" href="https://drive.google.com/drive/folders/1JaItkvXl5wENZKTtvczCVnZ9zwMeq9gj" target="_blank" rel="noreferrer">G-Drive <span>↗</span></a>
+              <a class="card-link" href="https://github.com/tejasvane/Blu-WIFI_Jammer_Using_ESP8266" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+              <a class="card-link" href="https://youtube.com/shorts/62eAf1H3gVU?si=qEd7Bjg1dWvzFkB6" target="_blank" rel="noreferrer">YouTube <span>↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">Smart Automation · Edge Devices</div>
+          <h3 class="card-title">ESP32-CAM Smart Switch</h3>
+          <p class="card-body">
+            Built a smart load control system using ESP32-CAM, enabling remote switching along with visual monitoring. The project demonstrates edge-connected automation and integration of wireless control with hardware outputs.
+          </p>
+          <div class="card-meta-row">
+            <span class="card-meta">Role: Embedded System Developer</span>
+          </div>
+          <div class="card-meta-row">
+            <span class="card-meta">Domain: Smart Automation · Edge Devices</span>
+          </div>
+          <div class="card-meta-row">
+            <span class="card-meta">Tech: ESP32-CAM · IoT · Wireless Control</span>
+            <span class="card-meta">Focus: Remote switching · Visual feedback</span>
+          </div>
+          <div class="card-footer-links">
+            <span>Smart Switching</span>
+            <div>
+              <a class="card-link" href="https://drive.google.com/drive/folders/1WzbxHw-UP3fAe_o_R-v-yujqMNCH9hpk" target="_blank" rel="noreferrer">G-Drive <span>↗</span></a>
+              <a class="card-link" href="https://github.com/tejasvane/ESP32Cam_Smart_Switch_Using_Blynk" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">Secure Embedded Systems · Automation</div>
+          <h3 class="card-title">Password Protected Smart Door Lock</h3>
+          <p class="card-body">
+            Designed a secure smart door lock system using a dual-controller architecture. The system integrates keypad-based authentication, wireless communication, and electromechanical actuation for controlled access.
+          </p>
+          <div class="card-meta-row">
+            <span class="card-meta">Role: Embedded System Designer</span>
+            <span class="card-meta">Domain: Secure Embedded Systems</span>
+          </div>
+          <div class="card-meta-row">
+            <span class="card-meta">Tech: Microcontrollers · Keypad · Wireless</span>
+            <span class="card-meta">Focus: Secure access · System integration</span>
+          </div>
+          <div class="card-footer-links">
+            <span>Secure Access</span>
+            <div>
+              <a class="card-link" href="https://drive.google.com/drive/folders/1Lp23H-5rYNYcE-Yeu2woWM5B6udbS2bD" target="_blank" rel="noreferrer">G-Drive <span>↗</span></a>
+              <a class="card-link" href="https://github.com/tejasvane/Secured_Door_Lock_Syetem_Using_ESP-NOW" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="experience" class="section fade-in">
+      <div class="section-header">
+        <div class="section-label">Experience</div>
+        <h2 class="section-title">Education</h2>
+        <p class="section-subtitle">
+          Strong foundation in electronics, communication, and system-level engineering concepts.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-tag">Government Polytechnic Ahilyanagar</div>
+        <h3 class="card-title">Diploma in Electronics & Telecommunication Engineering</h3>
+        <p class="card-body">
+          2024 – 2027 · Ahilyanagar, Maharashtra (Pursuing)
+          Focused on core electronics, communication systems, and embedded platforms with strong system-level fundamentals.
+        </p>
+        <div class="card-meta-row">
+          <span class="card-meta">Analog Electronics</span>
+          <span class="card-meta">Digital Electronics</span>
+          <span class="card-meta">Wireless Communication Systems</span>
+          <span class="card-meta">Control Systems Engineering</span>
+        </div>
+        <div class="card-meta-row">
+          <span class="card-meta">Embedded & IoT Systems</span>
+          <span class="card-meta">VLSI & Semiconductor Technology</span>
+          <span class="card-meta">Robotics & Automation</span>
+          <span class="card-meta">AI in Electronics Systems</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic Background -->
+    <section class="section fade-in">
+      <div class="section-header">
+        <div class="section-label">Academic Background</div>
+        <h2 class="section-title">Previous education</h2>
+        <p class="section-subtitle">
+          Foundation in science and mathematics.
+        </p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-tag">Global School, Rahuri</div>
+          <h3 class="card-title">SSC (Secondary School Certificate)</h3>
+          <p class="card-body">
+            2024 · Rahuri, Maharashtra<br>
+            Percentage: 87.60
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section fade-in">
+      <div class="section-header">
+        <div class="section-label">Contact</div>
+        <h2 class="section-title">Let's connect</h2>
+        <p class="section-subtitle">
+          Interested in academic projects, technical collaboration, and learning opportunities in electronics and intelligent systems.
+        </p>
+      </div>
+      <div class="card">
+        <p class="card-body" style="margin-bottom: 1.5rem;">
+          If you would like to collaborate on a technical project, discuss academic work, or connect regarding electronic systems and automation, feel free to reach out.
+        </p>
+        <div class="chip-cloud" style="margin-bottom: 2rem;">
+          <span class="chip">Electronic Systems</span>
+          <span class="chip">Intelligent Devices</span>
+          <span class="chip">Automation</span>
+          <span class="chip">Wireless Communication</span>
+          <span class="chip">Secure Hardware</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+          <div>
+            <div class="meta-label" style="margin-bottom: 0.5rem;">Email</div>
+            <a href="mailto:tejasvane@gmail.com" class="card-link">tejasvane@gmail.com <span>↗</span></a>
+          </div>
+          <div>
+            <div class="meta-label" style="margin-bottom: 0.5rem;">Phone</div>
+            <a href="tel:+919730194106" class="card-link">+91 9730194106 <span>↗</span></a>
+          </div>
+          <div>
+            <div class="meta-label" style="margin-bottom: 0.5rem;">Profiles</div>
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+              <a href="https://www.linkedin.com/in/tejas-vane-067544347/" target="_blank" class="card-link">LinkedIn <span>↗</span></a>
+              <a href="https://github.com/tejasvane" target="_blank" class="card-link">GitHub <span>↗</span></a>
+              <a href="https://www.youtube.com/@TejasVane0001" target="_blank" class="card-link">YouTube <span>↗</span></a>
+            </div>
+          </div>
+          <div>
+            <div class="meta-label" style="margin-bottom: 0.5rem;">Resume</div>
+            <a href="https://raw.githubusercontent.com/tejasvane/CV/main/CV.pdf" target="_blank" class="card-link" download>Download CV <span>↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div>© <span id="year"></span> · Tejas Vane</div>
+  </footer>
+
+  <script>
+    // Current year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Fade in animation on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Initial fade in for hero
+    window.addEventListener('load', () => {
+      document.querySelector('.hero').classList.add('visible');
+    });
+  </script>
+</body>
+</html>
