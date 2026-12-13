@@ -6,20 +6,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Portfolio of Tejas Vane - Electronics & Telecommunication Engineering student specializing in electronic systems, embedded platforms, and intelligent devices.">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-    
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
     :root {
-      --primary: #6366f1;
-      --primary-dark: #4f46e5;
-      --secondary: #8b5cf6;
-      --accent: #ec4899;
-      --bg-dark: #0a0e27;
-      --bg-card: rgba(15, 23, 42, 0.8);
-      --text-primary: #f1f5f9;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --border: rgba(99, 102, 241, 0.2);
-      --glow: rgba(99, 102, 241, 0.5);
+      --primary: #7c93ff;
+      --primary-dark: #5d74f0;
+      --secondary: #3dcdc0;
+      --accent: #e2b56a;
+      --bg-dark: #07090f;
+      --bg-card: rgba(16, 21, 32, 0.82);
+      --text-primary: #eef3fb;
+      --text-secondary: #b7c3d6;
+      --text-muted: #8b98ad;
+      --border: rgba(186, 204, 232, 0.14);
+      --glow: rgba(61, 205, 192, 0.35);
+      --radius: 18px;
+      --nav-h: 4.5rem;
     }
 
     * {
@@ -28,27 +30,39 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-padding-top: calc(var(--nav-h) + 1rem);
+    }
+
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: var(--bg-dark);
-      background-image: 
-        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
-        radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.15) 0px, transparent 50%),
-        radial-gradient(at 100% 100%, rgba(236, 72, 153, 0.15) 0px, transparent 50%),
-        radial-gradient(at 0% 100%, rgba(99, 102, 241, 0.15) 0px, transparent 50%);
+      background:
+        radial-gradient(900px 480px at 8% -8%, rgba(124, 147, 255, 0.16), transparent 55%),
+        radial-gradient(720px 420px at 100% 0%, rgba(61, 205, 192, 0.1), transparent 50%),
+        var(--bg-dark);
       color: var(--text-primary);
-      line-height: 1.6;
+      line-height: 1.65;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* Animated Background Particles */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 72%);
+    }
+
+    /* Soft coloured lights in the background */
     .particles {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      inset: 0;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
@@ -56,30 +70,45 @@
 
     .particle {
       position: absolute;
-      width: 2px;
-      height: 2px;
-      background: rgba(99, 102, 241, 0.6);
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      animation: float-particle 20s infinite ease-in-out;
-      box-shadow: 0 0 10px rgba(99, 102, 241, 0.8);
+      opacity: 0.55;
+      animation: float-particle 16s ease-in-out infinite;
     }
 
-    .particle:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; animation-duration: 15s; }
-    .particle:nth-child(2) { left: 20%; top: 80%; animation-delay: 2s; animation-duration: 18s; }
-    .particle:nth-child(3) { left: 30%; top: 40%; animation-delay: 4s; animation-duration: 12s; }
-    .particle:nth-child(4) { left: 40%; top: 60%; animation-delay: 1s; animation-duration: 20s; }
-    .particle:nth-child(5) { left: 50%; top: 10%; animation-delay: 3s; animation-duration: 16s; }
-    .particle:nth-child(6) { left: 60%; top: 90%; animation-delay: 5s; animation-duration: 14s; }
-    .particle:nth-child(7) { left: 70%; top: 30%; animation-delay: 2s; animation-duration: 19s; }
-    .particle:nth-child(8) { left: 80%; top: 70%; animation-delay: 4s; animation-duration: 17s; }
-    .particle:nth-child(9) { left: 90%; top: 50%; animation-delay: 1s; animation-duration: 13s; }
-    .particle:nth-child(10) { left: 15%; top: 50%; animation-delay: 3s; animation-duration: 21s; }
+    .particle:nth-child(1) { left: 8%; top: 18%; background: #7eb6ff; box-shadow: 0 0 18px #7eb6ff; animation-duration: 18s; }
+    .particle:nth-child(2) { left: 18%; top: 72%; width: 5px; height: 5px; background: #5ddec8; box-shadow: 0 0 16px #5ddec8; animation-duration: 22s; animation-delay: -3s; }
+    .particle:nth-child(3) { left: 32%; top: 28%; background: #f3d56a; box-shadow: 0 0 16px #f3d56a; animation-duration: 20s; animation-delay: -6s; }
+    .particle:nth-child(4) { left: 46%; top: 84%; width: 4px; height: 4px; background: #ff8ec8; box-shadow: 0 0 14px #ff8ec8; animation-duration: 17s; animation-delay: -2s; }
+    .particle:nth-child(5) { left: 58%; top: 14%; background: #c4a6ff; box-shadow: 0 0 18px #c4a6ff; animation-duration: 21s; animation-delay: -8s; }
+    .particle:nth-child(6) { left: 70%; top: 64%; width: 6px; height: 6px; background: #ffb067; box-shadow: 0 0 16px #ffb067; animation-duration: 19s; animation-delay: -4s; }
+    .particle:nth-child(7) { left: 82%; top: 22%; background: #8ee6a2; box-shadow: 0 0 16px #8ee6a2; animation-duration: 23s; animation-delay: -7s; }
+    .particle:nth-child(8) { left: 90%; top: 78%; width: 5px; height: 5px; background: #ff8d8d; box-shadow: 0 0 14px #ff8d8d; animation-duration: 18s; animation-delay: -5s; }
+    .particle:nth-child(9) { left: 74%; top: 42%; background: #7ee7f0; box-shadow: 0 0 16px #7ee7f0; animation-duration: 24s; animation-delay: -9s; }
+    .particle:nth-child(10) { left: 24%; top: 48%; width: 4px; height: 4px; background: #b7a2ff; box-shadow: 0 0 14px #b7a2ff; animation-duration: 20s; animation-delay: -1s; }
 
     @keyframes float-particle {
-      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
-      25% { transform: translate(50px, -50px) scale(1.5); opacity: 0.8; }
-      50% { transform: translate(-30px, 40px) scale(0.8); opacity: 0.5; }
-      75% { transform: translate(40px, 30px) scale(1.2); opacity: 0.7; }
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(14px, -22px, 0); }
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      z-index: 0;
+      width: 38vw;
+      height: 38vw;
+      left: -6vw;
+      top: -8vw;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(126, 182, 255, 0.16), transparent 68%);
+      animation: drift-glow 16s ease-in-out infinite;
+    }
+
+    @keyframes drift-glow {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(7vw, 5vh, 0); }
     }
 
     /* Navigation */
@@ -89,9 +118,9 @@
       left: 0;
       right: 0;
       z-index: 1000;
-      padding: 1.5rem 2rem;
-      background: rgba(10, 14, 39, 0.8);
-      backdrop-filter: blur(20px);
+      padding: 0.85rem 1.25rem;
+      background: rgba(7, 9, 15, 0.78);
+      backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -106,27 +135,59 @@
     .logo {
       display: flex;
       align-items: center;
-      gap: 1rem;
-      font-size: 1.5rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      gap: 0.75rem;
+      font-family: 'Space Grotesk', Inter, sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
     }
 
     .logo-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(160deg, var(--primary), var(--secondary));
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 900;
-      color: white;
-      box-shadow: 0 0 20px var(--glow);
+      font-weight: 700;
+      color: #071018;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 8px 24px var(--glow);
+      animation: logo-glow 4.8s ease-in-out infinite;
     }
+
+    @keyframes logo-glow {
+      0%, 100% { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 8px 18px rgba(61, 205, 192, 0.22); }
+      50% { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 8px 26px rgba(126, 182, 255, 0.45); }
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 16px;
+      height: 1.5px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    nav.nav-open .nav-toggle span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    nav.nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
+    nav.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
     .nav-links {
       display: flex;
@@ -138,163 +199,261 @@
       color: var(--text-secondary);
       text-decoration: none;
       font-weight: 500;
-      font-size: 0.95rem;
-      transition: all 0.3s ease;
+      font-size: 0.92rem;
+      transition: color 0.2s ease;
       position: relative;
-      padding: 0.5rem 0;
+      padding: 0.4rem 0;
     }
 
-    .nav-links a::after {
+    .nav-links a:not(.nav-cta)::after {
       content: '';
       position: absolute;
       bottom: 0;
       left: 0;
-      width: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
-      transition: width 0.3s ease;
+      width: 100%;
+      height: 1.5px;
+      background: var(--secondary);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
     }
 
-    .nav-links a:hover {
+    .nav-links a:hover,
+    .nav-links a.active {
       color: var(--text-primary);
     }
 
-    .nav-links a:hover::after {
-      width: 100%;
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
     }
 
-    .nav-cta {
-      padding: 0.6rem 1.5rem;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      border: none;
-      border-radius: 10px;
-      color: white;
+    .nav-links a.nav-cta {
+      padding: 0.55rem 1rem;
+      background: linear-gradient(135deg, var(--primary), #4f6ef0);
+      border-radius: 999px;
+      color: #fff;
       font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
-      text-decoration: none;
-      display: inline-block;
+      box-shadow: 0 8px 24px rgba(93, 116, 240, 0.28);
     }
 
-    .nav-cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 25px rgba(99, 102, 241, 0.6);
+    .nav-links a.nav-cta:hover {
+      color: #fff;
+      transform: translateY(-1px);
     }
 
     /* Main Container */
     .container {
-      max-width: 1400px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 8rem 2rem 4rem;
+      padding: 7.5rem 1.5rem 4rem;
       position: relative;
       z-index: 1;
     }
 
     /* Hero Section */
     .hero {
-      text-align: center;
-      padding: 4rem 0;
-      margin-bottom: 6rem;
+      text-align: left;
+      padding: 3.5rem 0 1rem;
+      margin-bottom: 5rem;
+      max-width: none;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+      gap: 1rem 1.5rem;
+      align-items: center;
+    }
+
+    .hero-copy { min-width: 0; }
+
+    .hero-field {
+      position: relative;
+      height: 520px;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .float-label {
+      position: absolute;
+      padding: 0.48rem 0.9rem;
+      border-radius: 999px;
+      font-family: 'Space Grotesk', Inter, sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      animation: bob var(--dur) ease-in-out infinite;
+      animation-delay: var(--delay);
+    }
+
+    .float-label:nth-child(1) { left: 4%; top: 2%; font-size: 1.35rem; --rot: -7deg; --dur: 7.5s; --delay: 0s; color: #d7e6ff; background: rgba(126, 182, 255, 0.16); border-color: rgba(126, 182, 255, 0.5); box-shadow: 0 0 22px rgba(126, 182, 255, 0.18); }
+    .float-label:nth-child(2) { left: 10%; top: 16%; font-size: 0.92rem; --rot: 4deg; --dur: 8.4s; --delay: -1.4s; color: #c8fff6; background: rgba(93, 222, 200, 0.16); border-color: rgba(93, 222, 200, 0.5); box-shadow: 0 0 18px rgba(93, 222, 200, 0.16); }
+    .float-label:nth-child(3) { left: 2%; top: 32%; font-size: 1.12rem; --rot: -3deg; --dur: 9s; --delay: -2.2s; color: #ddffe8; background: rgba(142, 230, 162, 0.16); border-color: rgba(142, 230, 162, 0.48); box-shadow: 0 0 18px rgba(142, 230, 162, 0.14); }
+    .float-label:nth-child(4) { left: 54%; top: 30%; font-size: 0.86rem; --rot: 6deg; --dur: 7.8s; --delay: -0.8s; color: #fff3c9; background: rgba(243, 213, 106, 0.16); border-color: rgba(243, 213, 106, 0.5); box-shadow: 0 0 18px rgba(243, 213, 106, 0.14); }
+    .float-label:nth-child(5) { left: 0; top: 48%; font-size: 1.02rem; --rot: 5deg; --dur: 8.8s; --delay: -3s; color: #ffe4c4; background: rgba(255, 176, 103, 0.16); border-color: rgba(255, 176, 103, 0.5); box-shadow: 0 0 18px rgba(255, 176, 103, 0.14); }
+    .float-label:nth-child(6) { left: 8%; top: 62%; font-size: 0.9rem; --rot: -5deg; --dur: 9.4s; --delay: -1.8s; color: #ffd6e8; background: rgba(255, 142, 200, 0.16); border-color: rgba(255, 142, 200, 0.48); box-shadow: 0 0 18px rgba(255, 142, 200, 0.14); }
+    .float-label:nth-child(7) { left: 36%; top: 76%; font-size: 1.15rem; --rot: 3deg; --dur: 8.2s; --delay: -2.6s; color: #ffd4d4; background: rgba(255, 141, 141, 0.16); border-color: rgba(255, 141, 141, 0.48); box-shadow: 0 0 20px rgba(255, 141, 141, 0.14); }
+    .float-label:nth-child(8) { left: 2%; top: 86%; font-size: 0.95rem; --rot: -4deg; --dur: 7.2s; --delay: -0.4s; color: #eadfff; background: rgba(196, 166, 255, 0.16); border-color: rgba(196, 166, 255, 0.5); box-shadow: 0 0 20px rgba(196, 166, 255, 0.16); }
+
+    @keyframes bob {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--rot)); }
+      50% { transform: translate3d(8px, -14px, 0) rotate(calc(var(--rot) + 3deg)); }
     }
 
     .hero-badge {
-      display: inline-block;
-      padding: 0.5rem 1.5rem;
-      background: rgba(99, 102, 241, 0.1);
-      border: 1px solid var(--border);
-      border-radius: 50px;
-      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.4rem 0.9rem;
+      background: rgba(61, 205, 192, 0.08);
+      border: 1px solid rgba(61, 205, 192, 0.28);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
       color: var(--text-secondary);
-      margin-bottom: 2rem;
-      backdrop-filter: blur(10px);
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--secondary);
+      box-shadow: 0 0 0 4px rgba(61, 205, 192, 0.15);
     }
 
     .hero h1 {
-      font-size: clamp(2.5rem, 6vw, 5rem);
-      font-weight: 900;
-      line-height: 1.1;
-      margin-bottom: 1.5rem;
-      background: linear-gradient(135deg, var(--text-primary) 0%, var(--primary) 50%, var(--accent) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      font-family: 'Space Grotesk', Inter, sans-serif;
+      font-size: clamp(2.5rem, 5.4vw, 4.4rem);
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 1.02;
+      margin-bottom: 1.25rem;
+      color: var(--text-primary);
     }
 
     .hero h1 span {
       display: block;
-      background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+      background: linear-gradient(100deg, #7ee7f0, #8ee6a2 25%, #f3d56a 50%, #ff8ec8 75%, #7ee7f0);
+      background-size: 220% 100%;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      animation: shimmer 12s linear infinite;
+    }
+
+    @keyframes shimmer {
+      to { background-position: 220% 0; }
+    }
+
+    .hero.visible .hero-badge,
+    .hero.visible h1,
+    .hero.visible p,
+    .hero.visible .hero-actions,
+    .hero.visible .hero-links,
+    .hero.visible .hero-meta {
+      animation: rise 0.75s ease both;
+    }
+
+    .hero.visible h1 { animation-delay: 0.08s; }
+    .hero.visible p { animation-delay: 0.16s; }
+    .hero.visible .hero-actions { animation-delay: 0.24s; }
+    .hero.visible .hero-links { animation-delay: 0.32s; }
+    .hero.visible .hero-meta { animation-delay: 0.4s; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: none; }
     }
 
     .hero p {
-      font-size: 1.25rem;
+      font-size: 1.08rem;
       color: var(--text-secondary);
-      max-width: 700px;
-      margin: 0 auto 2.5rem;
-      line-height: 1.8;
+      max-width: 640px;
+      margin: 0 0 1.75rem;
+      line-height: 1.75;
     }
 
     .hero-actions {
       display: flex;
-      gap: 1rem;
-      justify-content: center;
+      gap: 0.75rem;
+      justify-content: flex-start;
       flex-wrap: wrap;
-      margin-bottom: 3rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2.25rem;
     }
 
     .btn {
-      padding: 1rem 2rem;
+      padding: 0.78rem 1.15rem;
       border-radius: 12px;
       font-weight: 600;
-      font-size: 1rem;
+      font-size: 0.92rem;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, color 0.22s ease;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      border: 2px solid transparent;
+      gap: 0.45rem;
+      border: 1px solid transparent;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: white;
-      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+      background: linear-gradient(135deg, var(--primary-dark), #3dcdc0);
+      color: #071018;
+      box-shadow: 0 10px 28px rgba(61, 205, 192, 0.18);
     }
 
     .btn-primary:hover {
       transform: translateY(-3px);
-      box-shadow: 0 6px 30px rgba(99, 102, 241, 0.6);
+      box-shadow: 0 14px 32px rgba(61, 205, 192, 0.34);
     }
 
     .btn-secondary {
-      background: rgba(99, 102, 241, 0.1);
+      background: rgba(255, 255, 255, 0.03);
       border-color: var(--border);
       color: var(--text-primary);
-      backdrop-filter: blur(10px);
     }
 
     .btn-secondary:hover {
-      background: rgba(99, 102, 241, 0.2);
-      border-color: var(--primary);
-      transform: translateY(-3px);
+      background: rgba(124, 147, 255, 0.12);
+      border-color: rgba(124, 147, 255, 0.45);
+      transform: translateY(-2px);
     }
 
+    .hero-links .btn {
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .hero-links .btn:nth-child(7n+1):hover { color: #d7e6ff; border-color: #7eb6ff; box-shadow: 0 0 0 3px rgba(126, 182, 255, 0.15); }
+    .hero-links .btn:nth-child(7n+2):hover { color: #d9fff8; border-color: #5ddec8; box-shadow: 0 0 0 3px rgba(93, 222, 200, 0.15); }
+    .hero-links .btn:nth-child(7n+3):hover { color: #ffe8ea; border-color: #ff8d8d; box-shadow: 0 0 0 3px rgba(255, 141, 141, 0.15); }
+    .hero-links .btn:nth-child(7n+4):hover { color: #ffe3f1; border-color: #ff8ec8; box-shadow: 0 0 0 3px rgba(255, 142, 200, 0.15); }
+    .hero-links .btn:nth-child(7n+5):hover { color: #fff1d6; border-color: #f3d56a; box-shadow: 0 0 0 3px rgba(243, 213, 106, 0.15); }
+    .hero-links .btn:nth-child(7n+6):hover { color: #ffe6cc; border-color: #ffb067; box-shadow: 0 0 0 3px rgba(255, 176, 103, 0.15); }
+    .hero-links .btn:nth-child(7n+7):hover { color: #eee6ff; border-color: #c4a6ff; box-shadow: 0 0 0 3px rgba(196, 166, 255, 0.15); }
+
     .hero-meta {
-      display: flex;
-      justify-content: center;
-      gap: 3rem;
-      flex-wrap: wrap;
-      margin-top: 3rem;
-      padding-top: 3rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 0.5rem;
+      padding-top: 1.5rem;
       border-top: 1px solid var(--border);
     }
 
     .meta-item {
-      text-align: center;
+      text-align: left;
     }
 
     .meta-label {
@@ -314,11 +473,11 @@
     /* Cards */
     .card {
       background: var(--bg-card);
-      backdrop-filter: blur(20px);
+      backdrop-filter: blur(16px);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 2rem;
-      transition: all 0.4s ease;
+      border-radius: var(--radius);
+      padding: 1.4rem 1.35rem 1.3rem;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
       position: relative;
       overflow: hidden;
     }
@@ -329,121 +488,212 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
       transform: scaleX(0);
-      transition: transform 0.4s ease;
+      transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 36%, rgba(255, 255, 255, 0.05) 50%, transparent 64%);
+      transform: translateX(-120%);
+      transition: transform 0.7s ease;
+      pointer-events: none;
     }
 
     .card:hover {
-      transform: translateY(-8px);
-      border-color: var(--primary);
-      box-shadow: 0 20px 60px rgba(99, 102, 241, 0.3);
+      transform: translateY(-5px);
+      border-color: rgba(124, 147, 255, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
     }
 
     .card:hover::before {
       transform: scaleX(1);
     }
 
+    .card:hover::after {
+      transform: translateX(120%);
+      transition: transform 0.7s ease;
+    }
+
     /* Sections */
     .section {
-      margin-bottom: 6rem;
+      margin-bottom: 5rem;
+    }
+
+    section[id] {
+      scroll-margin-top: calc(var(--nav-h) + 0.75rem);
     }
 
     .section-header {
-      text-align: center;
-      margin-bottom: 4rem;
+      text-align: left;
+      margin-bottom: 1.6rem;
+      max-width: 680px;
     }
 
     .section-label {
       display: inline-block;
-      padding: 0.5rem 1.5rem;
-      background: rgba(99, 102, 241, 0.1);
-      border: 1px solid var(--border);
-      border-radius: 50px;
-      font-size: 0.85rem;
-      color: var(--primary);
+      padding: 0;
+      background: none;
+      border: 0;
+      border-radius: 0;
+      font-size: 0.75rem;
+      color: var(--secondary);
       font-weight: 600;
-      margin-bottom: 1rem;
+      margin-bottom: 0.45rem;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 0.16em;
     }
 
     .section-title {
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 800;
-      margin-bottom: 1rem;
-      background: linear-gradient(135deg, var(--text-primary), var(--primary));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      font-family: 'Space Grotesk', Inter, sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.45rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.55rem;
+      color: var(--text-primary);
     }
 
     .section-subtitle {
-      font-size: 1.1rem;
+      font-size: 1rem;
       color: var(--text-secondary);
-      max-width: 600px;
-      margin: 0 auto;
+      max-width: 62ch;
+      margin: 0;
     }
 
     /* Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 1rem;
     }
 
     .grid-2 {
-      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      align-items: start;
     }
 
+    #skills .grid {
+      grid-template-columns: repeat(12, 1fr);
+    }
+
+    #skills .grid > .card { grid-column: span 3; }
+    #skills .grid > .card:nth-child(n+5) { grid-column: span 4; }
+
     .card-title {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
+      font-family: 'Space Grotesk', Inter, sans-serif;
+      font-size: 1.22rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 0.55rem;
       color: var(--text-primary);
     }
 
     .card-tag {
       display: inline-block;
-      padding: 0.3rem 0.8rem;
-      background: rgba(99, 102, 241, 0.15);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.75rem;
-      color: var(--primary);
+      padding: 0.22rem 0.55rem;
+      background: rgba(124, 147, 255, 0.1);
+      border: 1px solid rgba(124, 147, 255, 0.22);
+      border-radius: 999px;
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #c9d4ff;
       font-weight: 600;
-      margin-bottom: 1rem;
+      margin-bottom: 0.75rem;
     }
 
     .card-body {
       color: var(--text-secondary);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1rem;
       line-height: 1.7;
+      font-size: 0.95rem;
     }
 
     .chip-cloud {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 1rem;
+      gap: 0.4rem;
+      margin-top: 0.85rem;
     }
 
     .chip {
-      padding: 0.4rem 1rem;
-      background: rgba(99, 102, 241, 0.1);
+      padding: 0.28rem 0.65rem;
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      font-size: 0.85rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
       color: var(--text-secondary);
-      transition: all 0.3s ease;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
     }
 
-    .chip:hover {
-      background: rgba(99, 102, 241, 0.2);
-      border-color: var(--primary);
-      transform: translateY(-2px);
+    .chip,
+    .card-tag,
+    .card-meta {
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
     }
+
+    .chip:hover,
+    .card-tag:hover,
+    .card-meta:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.2);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.22);
+    }
+
+    .chip:nth-child(8n+1),
+    .card-meta:nth-child(8n+1) { color: #d7e6ff; background: rgba(126, 182, 255, 0.16); border-color: rgba(126, 182, 255, 0.45); }
+    .chip:nth-child(8n+2),
+    .card-meta:nth-child(8n+2) { color: #c8fff6; background: rgba(93, 222, 200, 0.16); border-color: rgba(93, 222, 200, 0.45); }
+    .chip:nth-child(8n+3),
+    .card-meta:nth-child(8n+3) { color: #ddffe8; background: rgba(142, 230, 162, 0.16); border-color: rgba(142, 230, 162, 0.42); }
+    .chip:nth-child(8n+4),
+    .card-meta:nth-child(8n+4) { color: #fff3c9; background: rgba(243, 213, 106, 0.16); border-color: rgba(243, 213, 106, 0.45); }
+    .chip:nth-child(8n+5),
+    .card-meta:nth-child(8n+5) { color: #ffe4c4; background: rgba(255, 176, 103, 0.16); border-color: rgba(255, 176, 103, 0.45); }
+    .chip:nth-child(8n+6),
+    .card-meta:nth-child(8n+6) { color: #ffd6e8; background: rgba(255, 142, 200, 0.16); border-color: rgba(255, 142, 200, 0.45); }
+    .chip:nth-child(8n+7),
+    .card-meta:nth-child(8n+7) { color: #ffd4d4; background: rgba(255, 141, 141, 0.16); border-color: rgba(255, 141, 141, 0.42); }
+    .chip:nth-child(8n+8),
+    .card-meta:nth-child(8n+8) { color: #eadfff; background: rgba(196, 166, 255, 0.16); border-color: rgba(196, 166, 255, 0.45); }
+
+    .card-meta-row:nth-child(even) .card-meta:nth-child(8n+1) { color: #c8fff6; background: rgba(93, 222, 200, 0.16); border-color: rgba(93, 222, 200, 0.45); }
+    .card-meta-row:nth-child(even) .card-meta:nth-child(8n+2) { color: #fff3c9; background: rgba(243, 213, 106, 0.16); border-color: rgba(243, 213, 106, 0.45); }
+    .card-meta-row:nth-child(even) .card-meta:nth-child(8n+3) { color: #ffd6e8; background: rgba(255, 142, 200, 0.16); border-color: rgba(255, 142, 200, 0.45); }
+    .card-meta-row:nth-child(even) .card-meta:nth-child(8n+4) { color: #eadfff; background: rgba(196, 166, 255, 0.16); border-color: rgba(196, 166, 255, 0.45); }
+
+    .grid > .card:nth-child(8n+1) .card-tag { color: #d7e6ff; background: rgba(126, 182, 255, 0.16); border-color: rgba(126, 182, 255, 0.45); }
+    .grid > .card:nth-child(8n+2) .card-tag { color: #c8fff6; background: rgba(93, 222, 200, 0.16); border-color: rgba(93, 222, 200, 0.45); }
+    .grid > .card:nth-child(8n+3) .card-tag { color: #ddffe8; background: rgba(142, 230, 162, 0.16); border-color: rgba(142, 230, 162, 0.42); }
+    .grid > .card:nth-child(8n+4) .card-tag { color: #fff3c9; background: rgba(243, 213, 106, 0.16); border-color: rgba(243, 213, 106, 0.45); }
+    .grid > .card:nth-child(8n+5) .card-tag { color: #ffe4c4; background: rgba(255, 176, 103, 0.16); border-color: rgba(255, 176, 103, 0.45); }
+    .grid > .card:nth-child(8n+6) .card-tag { color: #ffd6e8; background: rgba(255, 142, 200, 0.16); border-color: rgba(255, 142, 200, 0.45); }
+    .grid > .card:nth-child(8n+7) .card-tag { color: #ffd4d4; background: rgba(255, 141, 141, 0.16); border-color: rgba(255, 141, 141, 0.42); }
+    .grid > .card:nth-child(8n+8) .card-tag { color: #eadfff; background: rgba(196, 166, 255, 0.16); border-color: rgba(196, 166, 255, 0.45); }
+
+    #about .section-label { color: #7ee7f0; }
+    #skills .section-label { color: #8ee6a2; }
+    #projects .section-label { color: #ffb067; }
+    #experience .section-label { color: #c4a6ff; }
+    #experience + .section .section-label { color: #f3d56a; }
+    #training .section-label { color: #ff8ec8; }
+    #contact .section-label { color: #7eb6ff; }
+
+    #experience > .card > .card-tag { color: #eadfff; background: rgba(196, 166, 255, 0.16); border-color: rgba(196, 166, 255, 0.45); }
+
+    .hero-meta .meta-item:nth-child(1) .meta-label { color: #7eb6ff; }
+    .hero-meta .meta-item:nth-child(2) .meta-label { color: #5ddec8; }
+    .hero-meta .meta-item:nth-child(3) .meta-label { color: #f3d56a; }
+    .contact-grid > div:nth-child(4n+1) .meta-label { color: #7eb6ff; }
+    .contact-grid > div:nth-child(4n+2) .meta-label { color: #5ddec8; }
+    .contact-grid > div:nth-child(4n+3) .meta-label { color: #ff8ec8; }
+    .contact-grid > div:nth-child(4n+4) .meta-label { color: #f3d56a; }
 
     .chip-soft {
       opacity: 0.6;
@@ -452,86 +702,253 @@
     .card-meta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
+      gap: 0.4rem;
+      margin-bottom: 0.45rem;
     }
 
     .card-meta {
-      padding: 0.3rem 0.8rem;
-      background: rgba(99, 102, 241, 0.1);
+      padding: 0.22rem 0.55rem;
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
       border-radius: 8px;
       font-size: 0.75rem;
+      line-height: 1.45;
       color: var(--text-muted);
+    }
+
+    #projects .card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    #projects .grid {
+      align-items: stretch;
+    }
+
+    #projects .card-meta,
+    #experience .card-meta {
+      border-radius: 999px;
     }
 
     .card-footer-links {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 1.5rem;
-      padding-top: 1.5rem;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 1rem;
       border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .card-footer-links > div {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.9rem;
     }
 
     .card-link {
-      color: var(--primary);
+      color: var(--secondary);
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.9rem;
-      transition: all 0.3s ease;
+      font-size: 0.88rem;
+      transition: color 0.2s ease, gap 0.2s ease;
       display: inline-flex;
       align-items: center;
       gap: 0.3rem;
     }
 
     .card-link:hover {
-      color: var(--accent);
-      transform: translateX(3px);
+      color: var(--text-primary);
+    }
+
+    #training .chip {
+      border-radius: 10px;
+      width: 100%;
+      line-height: 1.45;
+    }
+
+    #training .card p.card-body {
+      padding-bottom: 0.9rem;
+      margin-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    #training .card p.card-body:last-child {
+      border-bottom: 0;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    #training .card strong {
+      display: block;
+      color: var(--text-primary);
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    #training article:last-child p.card-body {
+      border-left: 3px solid #7eb6ff;
+      padding-left: 0.75rem;
+    }
+
+    #training article:last-child p.card-body:nth-of-type(7n+1) { border-left-color: #7eb6ff; }
+    #training article:last-child p.card-body:nth-of-type(7n+1) strong { color: #d7e6ff; }
+    #training article:last-child p.card-body:nth-of-type(7n+2) { border-left-color: #5ddec8; }
+    #training article:last-child p.card-body:nth-of-type(7n+2) strong { color: #c8fff6; }
+    #training article:last-child p.card-body:nth-of-type(7n+3) { border-left-color: #8ee6a2; }
+    #training article:last-child p.card-body:nth-of-type(7n+3) strong { color: #ddffe8; }
+    #training article:last-child p.card-body:nth-of-type(7n+4) { border-left-color: #f3d56a; }
+    #training article:last-child p.card-body:nth-of-type(7n+4) strong { color: #fff3c9; }
+    #training article:last-child p.card-body:nth-of-type(7n+5) { border-left-color: #ffb067; }
+    #training article:last-child p.card-body:nth-of-type(7n+5) strong { color: #ffe4c4; }
+    #training article:last-child p.card-body:nth-of-type(7n+6) { border-left-color: #ff8ec8; }
+    #training article:last-child p.card-body:nth-of-type(7n+6) strong { color: #ffd6e8; }
+    #training article:last-child p.card-body:nth-of-type(7n+7) { border-left-color: #c4a6ff; }
+    #training article:last-child p.card-body:nth-of-type(7n+7) strong { color: #eadfff; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.25rem 1.5rem;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--secondary);
+      outline-offset: 3px;
     }
 
     /* Footer */
     footer {
       text-align: center;
-      padding: 3rem 0;
+      padding: 1.5rem 1rem 2rem;
       border-top: 1px solid var(--border);
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.85rem;
+      position: relative;
+      z-index: 1;
     }
 
     /* Animations */
     .fade-in {
       opacity: 0;
-      transform: translateY(30px);
-      transition: all 0.6s ease;
+      transform: translateY(16px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
     }
 
     .fade-in.visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: none;
     }
 
-    /* Responsive */
-    @media (max-width: 768px) {
+    .section.fade-in {
+      opacity: 1;
+      transform: none;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.from-left { transform: translateX(-26px); }
+    .reveal.from-right { transform: translateX(26px); }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    .card.reveal.in:hover {
+      transform: translateY(-5px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .fade-in,
+      .reveal,
+      .reveal.from-left,
+      .reveal.from-right {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      #skills .grid > .card,
+      #skills .grid > .card:nth-child(n+5) {
+        grid-column: span 6;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .nav-toggle { display: flex; }
+
       .nav-links {
         display: none;
+        position: absolute;
+        top: calc(100% + 0.45rem);
+        left: 0.75rem;
+        right: 0.75rem;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.15rem;
+        padding: 0.7rem;
+        background: rgba(10, 13, 20, 0.96);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
       }
 
-      .hero h1 {
-        font-size: 2.5rem;
+      nav.nav-open .nav-links { display: flex; }
+
+      .nav-links a.nav-cta {
+        text-align: center;
+        margin-top: 0.35rem;
       }
 
-      .grid {
+      .hero-meta { grid-template-columns: 1fr; }
+
+      .hero {
         grid-template-columns: 1fr;
       }
 
+      .hero-field {
+        height: 280px;
+        margin-top: 0.5rem;
+      }
+
+      .float-label { font-size: 0.82rem !important; }
+      .float-label:nth-child(2) { left: 46%; top: 6%; }
+      .float-label:nth-child(4) { left: 48%; top: 28%; }
+      .float-label:nth-child(6) { left: 34%; top: 50%; }
+      .float-label:nth-child(7) { left: 42%; top: 72%; }
+    }
+
+    @media (max-width: 700px) {
+      #skills .grid > .card,
+      #skills .grid > .card:nth-child(n+5) {
+        grid-column: span 12;
+      }
+
+      .grid,
       .grid-2 {
         grid-template-columns: 1fr;
       }
 
       .container {
-        padding: 6rem 1rem 2rem;
+        padding: 6.2rem 1rem 2.5rem;
       }
+
+      .hero { padding-top: 1.5rem; }
     }
   </style>
 </head>
@@ -557,11 +974,17 @@
         <div class="logo-icon">T</div>
         <div>Tejas Vane</div>
       </div>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
       <div class="nav-links">
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
         <a href="#experience">Education</a>
+        <a href="#training">Training</a>
         <a href="#contact">Contact</a>
         <a href="https://www.linkedin.com/in/tejas-vane-067544347" target="_blank" class="nav-cta">Technical Journey ↗</a>
       </div>
@@ -572,25 +995,28 @@
   <div class="container">
     <!-- Hero Section -->
     <section class="hero fade-in">
-      <div class="hero-badge">Electronic Systems · Smart Devices · Wireless Technologies · Automation</div>
+      <div class="hero-copy">
+      <div class="hero-badge">Embedded Systems, Robotics, IoT, Intelligent Systems and Automation.</div>
       <h1>
-        Designing reliable<br>
-        <span>Electronic Systems</span><br>
-        and intelligent hardware solutions.
+        Exploring Electronics,<br>
+        <span>Embedded Systems</span><br>
+        and Intelligent Technologies.
       </h1>
       <p>
-        Diploma student in Electronics and Telecommunication Engineering, focused on electronic 
-        systems design, embedded platforms, and intelligent devices. Skilled across core electronics, 
-        microcontrollers, signal conditioning, and wireless systems—aimed at building robust, 
-        real-world hardware and automation solutions.
+        I am a Diploma student in Electronics and Telecommunication Engineering with a strong interest in embedded systems, robotics and IoT. I enjoy developing practical hardware projects by combining electronics, microcontrollers and intelligent technologies to solve real-world problems.
       </p>
       
       <div class="hero-actions">
         <a href="#projects" class="btn btn-primary">View Projects</a>
-        <a href="https://raw.githubusercontent.com/tejasvane/CV/main/CV.pdf" target="_blank" class="btn btn-secondary" download>Download CV</a>
+        <a href="https://raw.githubusercontent.com/tejasvane/My_Portfolio/main/Tejas_Vane_CV.pdf" target="_blank" class="btn btn-secondary" download>Download CV</a>
+      </div>
+      <div class="hero-links">
         <a href="https://github.com/tejasvane" target="_blank" class="btn btn-secondary">GitHub</a>
         <a href="https://www.linkedin.com/in/tejas-vane-067544347/" target="_blank" class="btn btn-secondary">LinkedIn</a>
         <a href="https://www.youtube.com/@TejasVane0001" target="_blank" class="btn btn-secondary">YouTube</a>
+        <!-- Replace PASTE_*_URL_HERE with your profile URLs -->
+        <a href="https://www.instagram.com/tejas_vane_patil/" target="_blank" rel="noreferrer" class="btn btn-secondary">Instagram</a>
+        <a href="https://www.upwork.com/freelancers/~015a70235695d5b394" target="_blank" rel="noreferrer" class="btn btn-secondary">Upwork</a>
       </div>
 
       <div class="hero-meta">
@@ -607,6 +1033,17 @@
           <div class="meta-value">Diploma in Electronics & Telecommunication Engineering (2024–2027)</div>
         </div>
       </div>
+      </div>
+      <div class="hero-field" aria-hidden="true">
+        <span class="float-label">Robotics</span>
+        <span class="float-label">Artificial Intelligence (AI)</span>
+        <span class="float-label">Embedded Systems</span>
+        <span class="float-label">VLSI Design</span>
+        <span class="float-label">Internet of Things (IoT)</span>
+        <span class="float-label">Wireless Communication</span>
+        <span class="float-label">Computer Vision</span>
+        <span class="float-label">Autonomous Systems</span>
+      </div>
     </section>
 
     <!-- About Section -->
@@ -615,19 +1052,12 @@
         <div class="section-label">About</div>
         <h2 class="section-title">Who I am</h2>
         <p class="section-subtitle">
-          Electronics & Telecommunication diploma student with a strong interest in system-level electronics and modern hardware platforms.
+          An Electronics and Telecommunication Engineering student passionate about building practical and intelligent hardware systems.
         </p>
       </div>
       <div class="card">
-        <p class="card-body" style="margin-bottom: 1rem;">
-          I am a Diploma student in Electronics and Telecommunication Engineering with a strong inclination
-          toward electronic systems design and hardware–software integration. My interests range from foundational 
-          circuit concepts to modern cyber-physical and connected systems.
-        </p>
         <p class="card-body">
-          I enjoy working on system architecture, circuit implementation, 
-          signal interfacing, and controller-based platforms, while continuously 
-          exploring smart automation, wireless systems, and secure device communication.
+          I am currently pursuing a Diploma in Electronics and Telecommunication Engineering at Government Polytechnic Ahilyanagar. I have a strong interest in embedded systems, robotics, IoT and intelligent technologies. I enjoy working on practical projects that involve microcontrollers, electronic circuits, hardware integration and automation. I believe in learning through experimentation, teamwork and continuous improvement.
         </p>
       </div>
     </section>
@@ -645,98 +1075,120 @@
       <div class="grid">
         <div class="card">
           <div class="card-tag">Core</div>
-          <h3 class="card-title">Instrumentation & Measurement</h3>
+          <h3 class="card-title">Hardware Testing & Instrumentation</h3>
           <p class="card-body">
-            Measurement, testing, and validation of electronic systems using standard laboratory instruments.
+            Testing, measurement, and troubleshooting of electronic circuits and systems using laboratory instruments.
           </p>
           <div class="chip-cloud">
             <span class="chip">Oscilloscope</span>
             <span class="chip">Function Generator</span>
-            <span class="chip">Multimeter</span>
-            <span class="chip">Power Analysis</span>
+            <span class="chip">Digital Multimeter</span>
+            <span class="chip">Power Supply</span>
+            <span class="chip">Electronic Testing</span>
             <span class="chip">Debugging</span>
-            <span class="chip chip-soft">Soldering</span>
+            <span class="chip">Soldering</span>
           </div>
         </div>
 
         <div class="card">
           <div class="card-tag">Hardware</div>
-          <h3 class="card-title">Electronic Systems Implementation</h3>
+          <h3 class="card-title">Electronics & Circuit Prototyping</h3>
           <p class="card-body">
-            Implementation of electronic subsystems involving signal conditioning, logic control, power regulation, and system integration.
+            Building and testing electronic circuits through component assembly, circuit implementation, and prototyping.
           </p>
           <div class="chip-cloud">
+            <span class="chip">Electronic Circuits</span>
+            <span class="chip">Analog Circuits</span>
+            <span class="chip">Digital Circuits</span>
+            <span class="chip">Circuit Assembly</span>
+            <span class="chip">PCB Prototyping</span>
+            <span class="chip">Component Testing</span>
             <span class="chip">Signal Conditioning</span>
-            <span class="chip">Logic Systems</span>
-            <span class="chip">Switching Circuits</span>
-            <span class="chip">Power Regulation</span>
-            <span class="chip chip-soft">PCB Prototyping</span>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-tag">Core Systems</div>
-          <h3 class="card-title">Intelligent Embedded & Connected Systems</h3>
+          <div class="card-tag">Embedded</div>
+          <h3 class="card-title">Embedded Systems & Microcontrollers</h3>
           <p class="card-body">
-            Design and development of intelligent embedded platforms involving advanced microcontrollers, real-time operation concepts, sensor fusion, and wireless connectivity.
+            Developing microcontroller-based projects through programming, sensor interfacing, and hardware integration.
           </p>
           <div class="chip-cloud">
-            <span class="chip">ARM-based Microcontrollers</span>
             <span class="chip">ESP32</span>
-            <span class="chip chip-soft">RP2040</span>
-            <span class="chip chip-soft">STM32 (Introductory)</span>
-            <span class="chip chip-soft">Real-Time Concepts</span>
-            <span class="chip chip-soft">Sensor Fusion</span>
-            <span class="chip chip-soft">Wireless Protocols</span>
+            <span class="chip">ESP8266</span>
+            <span class="chip">Arduino</span>
+            <span class="chip">Microcontroller Programming</span>
+            <span class="chip">Embedded C</span>
+            <span class="chip">Sensor Interfacing</span>
+            <span class="chip">UART</span>
+            <span class="chip">I2C</span>
+            <span class="chip">SPI</span>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-tag">Supporting</div>
-          <h3 class="card-title">Programming & Development</h3>
+          <div class="card-tag">Connectivity</div>
+          <h3 class="card-title">IoT & Wireless Technologies</h3>
           <p class="card-body">
-            Programming and development tools used for firmware development, automation logic, and project implementation.
+            Developing connected devices using wireless communication and IoT platforms for monitoring and control.
+          </p>
+          <div class="chip-cloud">
+            <span class="chip">Internet of Things (IoT)</span>
+            <span class="chip">Wi-Fi</span>
+            <span class="chip">Bluetooth</span>
+            <span class="chip">ESP-NOW</span>
+            <span class="chip">Firebase</span>
+            <span class="chip">Blynk</span>
+            <span class="chip">Wireless Communication</span>
+            <span class="chip">Device Connectivity</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">Software</div>
+          <h3 class="card-title">Programming & Development Tools</h3>
+          <p class="card-body">
+            Programming languages and development tools used for microcontroller programming and project implementation.
           </p>
           <div class="chip-cloud">
             <span class="chip">C</span>
             <span class="chip">Python (Basic)</span>
-            <span class="chip chip-soft">Arduino IDE</span>
-            <span class="chip chip-soft">VS Code</span>
-            <span class="chip chip-soft">GitHub</span>
+            <span class="chip">Arduino IDE</span>
+            <span class="chip">VS Code</span>
+            <span class="chip">GitHub</span>
           </div>
         </div>
 
         <div class="card">
           <div class="card-tag">Engineering Tools</div>
-          <h3 class="card-title">Design, Simulation & EDA</h3>
+          <h3 class="card-title">CAD, Design & Simulation Tools</h3>
           <p class="card-body">
-            Simulation and design tools for modeling, validating, and implementing electronic systems.
+            Design and simulation tools used for electronic circuit development, modelling, and technical projects.
           </p>
           <div class="chip-cloud">
-            <span class="chip">LTSpice</span>
             <span class="chip">KiCad</span>
-            <span class="chip chip-soft">EasyEDA</span>
-            <span class="chip chip-soft">TinkerCAD</span>
-            <span class="chip chip-soft">Falstad</span>
-            <span class="chip chip-soft">AutoCAD</span>
-            <span class="chip chip-soft">Fusion 360</span>
+            <span class="chip">LTspice</span>
+            <span class="chip">EAGLE</span>
+            <span class="chip">Tinkercad</span>
+            <span class="chip">Falstad</span>
+            <span class="chip">FreeCAD</span>
+            <span class="chip">Fusion 360</span>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-tag">Communication</div>
-          <h3 class="card-title">Media & Documentation</h3>
+          <div class="card-tag">Creative</div>
+          <h3 class="card-title">Creative Design & Media Tools</h3>
           <p class="card-body">
-            Tools used for documentation, presentation, and technical content creation.
+            Tools used for technical documentation, presentations, graphic design, photo editing, and video editing.
           </p>
           <div class="chip-cloud">
             <span class="chip">MS Office</span>
             <span class="chip">Canva</span>
-            <span class="chip chip-soft">Snapseed</span>
-            <span class="chip chip-soft">Adobe Photoshop</span>
-            <span class="chip chip-soft">Lightroom</span>
-            <span class="chip chip-soft">VN Editor</span>
-            <span class="chip chip-soft">YouTube Studio</span>
+            <span class="chip">Lightroom</span>
+            <span class="chip">Snapseed</span>
+            <span class="chip">VN Editor</span>
+            <span class="chip">InShot</span>
           </div>
         </div>
       </div>
@@ -801,7 +1253,7 @@
 
         <article class="card">
           <div class="card-tag">Wireless Systems · RF Interference Analysis</div>
-          <h3 class="card-title">Bluetooth & Wi-Fi Jammer</h3>
+          <h3 class="card-title">2.4 GHz Wireless Interference Demonstration</h3>
           <p class="card-body">
             Developed an experimental setup to study the impact of intentional radio frequency interference on Bluetooth and Wi-Fi communication. The project focuses on understanding signal disruption behavior, interference patterns, and limitations of wireless links in controlled environments.
           </p>
@@ -870,6 +1322,100 @@
             </div>
           </div>
         </article>
+
+        <article class="card">
+          <div class="card-tag">Embedded Systems · Biometric Technology</div>
+          <h3 class="card-title">Biometric Attendance System</h3>
+          <p class="card-body">
+            Developed an ESP32-based attendance system using an R307S fingerprint sensor and OLED display. It provides fingerprint authentication, automatic attendance recording and cloud synchronisation through Wi-Fi.
+          </p>
+          <div class="card-meta-row">
+            <span class="card-meta">Domain: Biometric Authentication · Attendance Management · IoT</span>
+          </div>
+          <div class="card-meta-row">
+            <span class="card-meta">Tech: ESP32 · R307S Fingerprint Sensor · OLED Display · Wi-Fi · Firebase</span>
+          </div>
+          <div class="card-meta-row">
+            <span class="card-meta">Focus: Fingerprint authentication · Cloud synchronisation · Real-time attendance monitoring</span>
+          </div>
+          <div class="card-footer-links">
+            <span>Biometric Attendance</span>
+            <div>
+              <a class="card-link" href="https://github.com/tejasvane/ESP32-Biometric-Attendance-System" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+              <a class="card-link" href="https://drive.google.com/drive/folders/1dQbTHGjjSkOa83OJTzbbA-K8woETBIBB" target="_blank" rel="noreferrer">G-Drive <span>↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">Embedded Systems · Microcontroller Interfacing</div>
+          <h3 class="card-title">Interfacing 4×4 Keypad with AT89S52 Microcontroller and 16×2 LCD</h3>
+          <p class="card-body">
+            Developed an AT89S52-based interfacing system using a 4×4 matrix keypad and 16×2 LCD. It detects keypad inputs through row-column scanning and displays the corresponding characters.
+          </p>
+          <div class="card-meta-row">
+            <span class="card-meta">Domain: Microcontroller Interfacing · Embedded Systems · Input and Output Devices</span>
+          </div>
+          <div class="card-meta-row">
+            <span class="card-meta">Tech: AT89S52 · 8051 Architecture · 4×4 Matrix Keypad · 16×2 LCD · Assembly Language · Keil µVision · Proteus</span>
+          </div>
+          <div class="card-meta-row">
+            <span class="card-meta">Focus: Keypad interfacing · LCD interfacing · Key detection · Debouncing</span>
+          </div>
+          <div class="card-footer-links">
+            <span>Keypad and LCD Interfacing</span>
+            <a class="card-link" href="https://drive.google.com/drive/folders/1NiWtUSgJmyZYn1xFELEOJc3057SxORAn?usp=drive_link" target="_blank" rel="noreferrer">
+              G-Drive <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">Embedded Systems · Intelligent Transportation</div>
+          <h3 class="card-title">Arduino Vehicle Speed Measurement System</h3>
+          <p class="card-body">
+            Developed an Arduino-based vehicle speed measurement system using two IR sensors. It calculates vehicle speed, displays the result on an LCD and provides LED and buzzer alerts for overspeeding.
+          </p>
+          <div class="card-meta-row">
+            <span class="card-meta">Domain: Vehicle Monitoring · Speed Measurement · Intelligent Transportation</span>
+          </div>
+          <div class="card-meta-row">
+            <span class="card-meta">Tech: Arduino Uno · IR Proximity Sensors · 16×2 LCD · Green LED · Red LED · Active Buzzer</span>
+          </div>
+          <div class="card-meta-row">
+            <span class="card-meta">Focus: Real-time speed calculation · Sensor interfacing · Overspeed detection · Road safety</span>
+          </div>
+          <div class="card-footer-links">
+            <span>Vehicle Speed Measurement</span>
+            <a class="card-link" href="https://drive.google.com/drive/folders/16S0u1XYQqiCdLJ7vukFeoKcChKsvZ70f?usp=drive_link" target="_blank" rel="noreferrer">
+              G-Drive <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">Robotics · Aerial-Ground Systems</div>
+          <h3 class="card-title">AeroRescue-X – Transformable Aerial-Ground Rescue Robot</h3>
+          <p class="card-body">
+            An upcoming capstone project developing a transformable robot that operates in aerial and ground modes. It can switch between flying and ground movement for exploration in difficult or hazardous environments.
+          </p>
+          <div class="card-meta-row">
+            <span class="card-meta">Status: Upcoming · In Development</span>
+          </div>
+          <div class="card-meta-row">
+            <span class="card-meta">Domain: Robotics · Aerial-Ground Mobility · Reconnaissance</span>
+          </div>
+          <div class="card-meta-row">
+            <span class="card-meta">Tech: ESP32-S3 · ESP32-CAM</span>
+          </div>
+          <div class="card-meta-row">
+            <span class="card-meta">Focus: Aerial-to-ground transformation · Ground-to-aerial transformation · Dual-mode mobility · Exploration</span>
+          </div>
+          <div class="card-footer-links">
+            <span>Upcoming Capstone Project</span>
+            <span class="card-meta">Upcoming · In Development</span>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -884,10 +1430,11 @@
       </div>
       <div class="card">
         <div class="card-tag">Government Polytechnic Ahilyanagar</div>
-        <h3 class="card-title">Diploma in Electronics & Telecommunication Engineering</h3>
+        <h3 class="card-title">Diploma in Electronics and Telecommunication Engineering</h3>
         <p class="card-body">
-          2024 – 2027 · Ahilyanagar, Maharashtra (Pursuing)
-          Focused on core electronics, communication systems, and embedded platforms with strong system-level fundamentals.
+          2024–2027 · Ahilyanagar, Maharashtra · Currently Pursuing<br>
+          FY Aggregate: 73.71%<br>
+          SY Aggregate: 88.33%
         </p>
         <div class="card-meta-row">
           <span class="card-meta">Analog Electronics</span>
@@ -916,10 +1463,81 @@
       <div class="grid">
         <article class="card">
           <div class="card-tag">Global School, Rahuri</div>
-          <h3 class="card-title">SSC (Secondary School Certificate)</h3>
+          <h3 class="card-title">Secondary School Certificate (SSC)</h3>
           <p class="card-body">
             2024 · Rahuri, Maharashtra<br>
-            Percentage: 87.60
+            Board: Maharashtra State Board<br>
+            Percentage: 87.60%
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Training & Certifications -->
+    <section id="training" class="section fade-in">
+      <div class="section-header">
+        <div class="section-label">Training</div>
+        <h2 class="section-title">Training & Certifications</h2>
+        <p class="section-subtitle">
+          Industrial training, workshops, and virtual job simulations.
+        </p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <div class="card-tag">Avishko Instrumentations, Savedi</div>
+          <h3 class="card-title">Industrial Training in Electronics and Instrumentation</h3>
+          <p class="card-body">
+            25 May 2026 – 14 August 2026 · 12 Weeks<br><br>
+            Completed 12 weeks of industrial training at Avishko Instrumentations, Savedi, gaining practical exposure to electronic product development, PCB design, assembly, testing and troubleshooting, along with Arduino-based systems and basic industrial automation.
+          </p>
+          <div class="meta-label">Key Learning Areas</div>
+          <div class="chip-cloud">
+            <span class="chip">PCB design using EAGLE, including schematic design, board layout and routing</span>
+            <span class="chip">PCB assembly, component placement, soldering and inspection</span>
+            <span class="chip">Electronic component testing and troubleshooting</span>
+            <span class="chip">Industrial product testing</span>
+            <span class="chip">Arduino programming and embedded systems</span>
+            <span class="chip">Basic PLC programming and ladder logic</span>
+            <span class="chip">Industrial safety and technical documentation</span>
+            <span class="chip">Teamwork and technical communication</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3 class="card-title">Certifications & Workshops</h3>
+          <p class="card-body">
+            <strong>NPTEL – Electronic System Design: Hands-on Circuits and PCB Design with CAD Software</strong><br>
+            IIT Madras<br>
+            July–October 2025 | 12 Weeks
+          </p>
+          <p class="card-body">
+            <strong>Robotic Arm and Drone Building</strong><br>
+            Government Polytechnic Ahilyanagar<br>
+            31 August 2026 | 1 Day
+          </p>
+          <p class="card-body">
+            <strong>IoT with Arduino and Sensors</strong><br>
+            Government Polytechnic Ahilyanagar<br>
+            3–4 September 2026 | 2 Days
+          </p>
+          <p class="card-body">
+            <strong>GenAI Powered Data Analytics Job Simulation</strong><br>
+            Tata | Forage · Virtual Job Simulation<br>
+            20 May 2026
+          </p>
+          <p class="card-body">
+            <strong>Cyber Job Simulation</strong><br>
+            Deloitte | Forage · Virtual Job Simulation<br>
+            29 May 2026
+          </p>
+          <p class="card-body">
+            <strong>Data Analytics Job Simulation</strong><br>
+            Deloitte | Forage · Virtual Job Simulation<br>
+            30 May 2026
+          </p>
+          <p class="card-body" style="margin-bottom: 0;">
+            <strong>Technology Job Simulation</strong><br>
+            Deloitte | Forage · Virtual Job Simulation<br>
+            30 May 2026
           </p>
         </article>
       </div>
@@ -945,7 +1563,7 @@
           <span class="chip">Wireless Communication</span>
           <span class="chip">Secure Hardware</span>
         </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+        <div class="contact-grid">
           <div>
             <div class="meta-label" style="margin-bottom: 0.5rem;">Email</div>
             <a href="mailto:tejasvane@gmail.com" class="card-link">tejasvane@gmail.com <span>↗</span></a>
@@ -964,7 +1582,7 @@
           </div>
           <div>
             <div class="meta-label" style="margin-bottom: 0.5rem;">Resume</div>
-            <a href="https://raw.githubusercontent.com/tejasvane/CV/main/CV.pdf" target="_blank" class="card-link" download>Download CV <span>↗</span></a>
+            <a href="https://raw.githubusercontent.com/tejasvane/My_Portfolio/main/Tejas_Vane_CV.pdf" target="_blank" class="card-link" download>Download CV <span>↗</span></a>
           </div>
         </div>
       </div>
@@ -1008,14 +1626,60 @@
       });
     }, observerOptions);
 
-    document.querySelectorAll('.fade-in').forEach(el => {
+    document.querySelectorAll('.hero.fade-in').forEach(el => {
       observer.observe(el);
     });
+
+    const revealTargets = document.querySelectorAll(
+      '#about .card, #skills .grid > .card, #projects .grid > .card, #experience > .card, #experience + .section .card, #training .grid > .card:first-child, #training article:last-child p.card-body, #contact .card'
+    );
+    const directions = ['from-up', 'from-left', 'from-right'];
+    revealTargets.forEach((el, index) => {
+      el.classList.add('reveal', directions[index % 3]);
+      el.style.transitionDelay = (index % 5) * 0.05 + 's';
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        entry.target.classList.toggle('in', entry.isIntersecting);
+      });
+    }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+
+    revealTargets.forEach(el => revealObserver.observe(el));
 
     // Initial fade in for hero
     window.addEventListener('load', () => {
       document.querySelector('.hero').classList.add('visible');
     });
+
+    const nav = document.querySelector('nav');
+    const navToggle = document.querySelector('.nav-toggle');
+    navToggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('nav-open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    });
+
+    document.querySelectorAll('.nav-links a[href^="#"]').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('nav-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.setAttribute('aria-label', 'Menu');
+      });
+    });
+
+    const sectionIds = [...document.querySelectorAll('section[id]')];
+    const navAnchors = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const hash = '#' + entry.target.id;
+        navAnchors.forEach(anchor => {
+          anchor.classList.toggle('active', anchor.getAttribute('href') === hash);
+        });
+      });
+    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+    sectionIds.forEach(section => spy.observe(section));
   </script>
 </body>
 </html>
